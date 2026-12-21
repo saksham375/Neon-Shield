@@ -1,0 +1,90 @@
+# Neon-Shield ML Training Configuration
+# Phase 3: The Brain
+
+training:
+  n_trials: 50              # Optuna hyperparameter search trials
+  cv_folds: 5               # Cross-validation folds
+  early_stopping_rounds: 20
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  target_f1: 0.95
+
+xgboost:
+  objective: "multi:softprob"
+  eval_metric: "mlogloss"
+  use_label_encoder: false
+  random_state: 42
+  tree_method: "hist"
+  n_jobs: -1
+
+# Hyperparameter search space for Optuna
+search_space:
+  n_estimators: [50, 500]
+  max_depth: [3, 12]
+  learning_rate: [0.01, 0.3]
+  subsample: [0.6, 1.0]
+  colsample_bytree: [0.6, 1.0]
+  min_child_weight: [1, 10]
+  gamma: [0, 5]
+  reg_alpha: [0, 10]
+  reg_lambda: [0, 10]
+
+# Feature configuration
+features:
+  names:
+    - packet_rate
+    - avg_packet_size
+    - syn_ack_ratio
+    - unique_ports
+    - protocol_tcp
+    - protocol_udp
+    - ip_reputation_score
+    - request_frequency
+    - user_agent_entropy
+  n_features: 9
+
+# Class configuration
+classes:
+  n_classes: 4
+  names:
+    - udp_flood
+    - syn_flood
+    - http_flood
+    - unknown
+  label_mapping:
+    DrDoS_UDP: 0
+    DrDoS_DNS: 0
+    DrDoS_NTP: 0
+    DrDoS_SNMP: 0
+    TFTP: 0
+    UDP-lag: 0
+    SYN: 1
+    NetBIOS: 1
+    MSSQL: 2
+    LDAP: 2
+    UDP: 2
+    Portmap: 2
+    BENIGN: 3
+    Infiltration: 3
+
+# MLflow configuration
+mlflow:
+  tracking_uri: "file:../mlruns"
+  experiment_name: "neon-shield-ddos-classifier"
+  artifact_location: "../mlruns"
+
+# Proxy labeling configuration
+proxy_labeling:
+  enabled: true
+  abuseipdb_confidence_threshold: 95
+  abuseipdb_reports_threshold: 50
+  cloudflare_spike_threshold: 2.0  # 2x normal traffic
+  labeling_interval_minutes: 5
+
+# Shadow deployment
+shadow:
+  enabled: true
+  comparison_window_hours: 24
+  auto_promote_threshold: 0.02  # Shadow must be 2% better
+  promotion_cooldown_hours: 48

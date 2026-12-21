@@ -1,0 +1,147 @@
+{
+  "history": {
+    "timestamp": "2026-07-26T18:19:18.749385",
+    "best_params": {
+      "n_estimators": 369,
+      "max_depth": 3,
+      "learning_rate": 0.2708160864249968,
+      "subsample": 0.9329770563201687,
+      "colsample_bytree": 0.6849356442713105,
+      "min_child_weight": 2,
+      "gamma": 0.9170225492671691,
+      "reg_alpha": 3.0424224295953772,
+      "reg_lambda": 5.247564316322379
+    },
+    "val_f1": 0.5824083437630371,
+    "val_report": {
+      "udp_flood": {
+        "precision": 0.7045333333333333,
+        "recall": 1.0,
+        "f1-score": 0.8266583229036295,
+        "support": 5284.0
+      },
+      "syn_flood": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1279.0
+      },
+      "http_flood": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 716.0
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 221.0
+      },
+      "accuracy": 0.7045333333333333,
+      "macro avg": {
+        "precision": 0.17613333333333334,
+        "recall": 0.25,
+        "f1-score": 0.20666458072590738,
+        "support": 7500.0
+      },
+      "weighted avg": {
+        "precision": 0.49636721777777776,
+        "recall": 0.7045333333333333,
+        "f1-score": 0.5824083437630371,
+        "support": 7500.0
+      }
+    },
+    "n_train_samples": 35000,
+    "n_val_samples": 7500,
+    "feature_importance": {
+      "packet_rate": 0.17974130809307098,
+      "avg_packet_size": 0.16041943430900574,
+      "syn_ack_ratio": 0.1627858281135559,
+      "unique_ports": 0.0,
+      "protocol_tcp": 0.0,
+      "protocol_udp": 0.0,
+      "ip_reputation_score": 0.1679937094449997,
+      "request_frequency": 0.15394914150238037,
+      "user_agent_entropy": 0.1751105636358261
+    }
+  },
+  "test_results": {
+    "test_f1": 0.5801360582569884,
+    "test_precision": 0.49392784,
+    "test_recall": 0.7028,
+    "test_accuracy": 0.7028,
+    "classification_report": {
+      "udp_flood": {
+        "precision": 0.7028,
+        "recall": 1.0,
+        "f1-score": 0.8254639417430115,
+        "support": 5271.0
+      },
+      "syn_flood": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1243.0
+      },
+      "http_flood": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 757.0
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 229.0
+      },
+      "accuracy": 0.7028,
+      "macro avg": {
+        "precision": 0.1757,
+        "recall": 0.25,
+        "f1-score": 0.20636598543575288,
+        "support": 7500.0
+      },
+      "weighted avg": {
+        "precision": 0.49392784,
+        "recall": 0.7028,
+        "f1-score": 0.5801360582569884,
+        "support": 7500.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        5271,
+        0,
+        0,
+        0
+      ],
+      [
+        1243,
+        0,
+        0,
+        0
+      ],
+      [
+        757,
+        0,
+        0,
+        0
+      ],
+      [
+        229,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class_f1": {
+      "udp_flood": 0.8254639417430115,
+      "syn_flood": 0.0,
+      "http_flood": 0.0,
+      "unknown": 0.0
+    }
+  },
+  "run_name": "run_20260726_181918"
+}

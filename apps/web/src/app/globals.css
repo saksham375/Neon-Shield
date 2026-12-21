@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --void: #0a0a0f;
+  --panel: rgba(255, 255, 255, 0.03);
+  --accent: #60A5FA;
+  --critical: #F87171;
+  --warning: #FBBF24;
+  --safe: #34D399;
+  --text-primary: #E2E8F0;
+  --text-dim: #64748B;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  color: #E2E8F0;
+  background-color: var(--void);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ── Glass Module — Premium Enterprise Foundation ────────────────── */
+
+.glass-module {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.glass-module-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #E2E8F0;
+  letter-spacing: -0.01em;
+}
+
+/* ── Pill Badge — Status Indicators ─────────────────────────────── */
+
+.pill-critical {
+  background: rgba(248, 113, 113, 0.15);
+  color: #F87171;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.pill-warning {
+  background: rgba(251, 191, 36, 0.15);
+  color: #FBBF24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.pill-safe {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+/* ── Fade Slide — Organic Entry Animation ────────────────────────── */
+
+@keyframes fade-slide {
+  0%   { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+
+.animate-fade-slide {
+  animation: fade-slide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Hover Lift — Interactive Depth ──────────────────────────────── */
+
+.hover-lift {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Badge Pills (Attack Types) ─────────────────────────────────── */
+
+.badge-udp {
+  background: rgba(251, 191, 36, 0.12);
+  color: #FBBF24;
+}
+
+.badge-syn {
+  background: rgba(251, 146, 60, 0.12);
+  color: #FB923C;
+}
+
+.badge-http {
+  background: rgba(248, 113, 113, 0.12);
+  color: #F87171;
+}
+
+/* ── Delta Indicators ────────────────────────────────────────────── */
+
+.delta-pos { color: #34D399; font-size: 10px; }
+.delta-neg { color: #F87171; font-size: 10px; }
+
+/* ── Status Pulse Animations ─────────────────────────────────────── */
+
+@keyframes status-pulse-fast {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes status-pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes status-pulse-safe {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.5; }
+}
+
+/* ── Canvas GPU Isolation ────────────────────────────────────────── */
+
+canvas {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* ── HUD Glassmorphic Enhancements ────────────────────────────── */
+
+.hud-glow {
+  box-shadow:
+    0 0 15px rgba(96, 165, 250, 0.1),
+    0 0 30px rgba(96, 165, 250, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hud-border {
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.hud-border-active {
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  box-shadow:
+    0 0 20px rgba(96, 165, 250, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ── Radar Chart Styles ───────────────────────────────────────── */
+
+.radar-axis {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 0.5;
+}
+
+.radar-grid {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 0.5;
+}
+
+.radar-data-fill {
+  fill: rgba(96, 165, 250, 0.2);
+}
+
+.radar-data-stroke {
+  stroke: #60A5FA;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* ── Shockwave Animations ──────────────────────────────────────── */
+
+@keyframes shockwave-expand {
+  0% { transform: scale(0.1); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.shockwave-ring {
+  animation: shockwave-expand 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ── SOC Module Badges ───────────────────────────────────────── */
+
+.pill-persona {
+  background: rgba(96, 165, 250, 0.12);
+  color: #60A5FA;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.pill-tor {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.pill-vpn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.pill-datacenter {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.pill-residential {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* ── Velocity Phase Badges ───────────────────────────────────── */
+
+.phase-saturating {
+  background: rgba(239, 68, 68, 0.12);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.phase-peak {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.phase-waning {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* ── Criticality Badges ──────────────────────────────────────── */
+
+.crit-critical {
+  background: rgba(239, 68, 68, 0.12);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.crit-high {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.crit-medium {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+/* ── Pipeline Health Indicators ───────────────────────────────── */
+
+.pipeline-ok {
+  color: #34D399;
+}
+
+.pipeline-warn {
+  color: #FBBF24;
+}
+
+.pipeline-crit {
+  color: #F87171;
+}
+
+/* ── Mitigation Button States ────────────────────────────────── */
+
+.btn-mitigate {
+  transition: all 0.2s ease;
+}
+
+.btn-mitigate:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-mitigate:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
